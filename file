@@ -5,3 +5,41 @@ if not exist "C:\inetpub\wwwroot\Devops" mkdir "C:\inetpub\wwwroot\Devops"
 copy /Y "%WORKSPACE%\test.txt" "C:\inetpub\wwwroot\Devops\test.txt"
 
 echo File copied successfully!
+
+# deployment.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: register
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: register
+  template:
+    metadata:
+      labels:
+        app: register
+    spec:
+      containers:
+      - name: register
+        image: registration1:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+
+# service.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: register-service
+spec:
+  selector:
+    app: register
+  ports:
+  - port: 80
+    targetPort: 80
+  type: NodePort
+
